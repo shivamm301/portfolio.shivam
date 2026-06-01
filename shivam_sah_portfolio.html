@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shivam Sah | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #2563EB;
+    --blue-light: #60A5FA;
+    --blue-sky: #0EA5E9;
+    --dark: #0F172A;
+    --muted: #64748B;
+    --surface: #F8FAFC;
+    --border: rgba(15,23,42,0.08);
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--dark); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--muted); transition: color 0.2s; letter-spacing: 0.01em; }
+  .nav-links a:hover { color: var(--dark); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; width: 100%; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #EFF6FF; border: 1px solid #BFDBFE;
+    color: var(--blue); font-size: 0.78rem; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-badge::before { content: '●'; font-size: 7px; color: var(--blue-sky); }
+  .hero-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1;
+    letter-spacing: -0.04em; color: var(--dark);
+    margin-bottom: 1rem;
+  }
+  .hero-name span { color: var(--blue); }
+  .hero-title {
+    font-size: 1.15rem; color: var(--muted); font-weight: 400;
+    margin-bottom: 2rem; line-height: 1.6;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .hero-tag {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 500; color: var(--muted);
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: white; border: none;
+    padding: 12px 28px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--dark);
+    border: 1px solid var(--border);
+    padding: 12px 28px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+
+  /* Decorative BG */
+  .hero-bg {
+    position: fixed; top: 0; right: 0; width: 50vw; height: 100vh;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    opacity: 0.06;
+  }
+  .c1 { width: 600px; height: 600px; background: var(--blue); top: -100px; right: -100px; }
+  .c2 { width: 300px; height: 300px; background: var(--blue-sky); bottom: 100px; right: 200px; }
+
+  /* SECTION HEADER */
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1;
+    letter-spacing: -0.03em; color: var(--dark); margin-bottom: 0.75rem;
+  }
+  .section-desc { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 560px; }
+  .section-divider { height: 1px; background: var(--border); margin: 0 0 3rem; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+  .about-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-sky) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+    color: white; margin-bottom: 1.5rem;
+  }
+  .about-text { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem; }
+  .about-motto {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700;
+    color: var(--dark); letter-spacing: -0.02em;
+  }
+  .about-motto span { color: var(--blue); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem; text-align: center;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--blue); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2rem; margin-top: 2.5rem; display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .edu-icon {
+    width: 48px; height: 48px; background: #EFF6FF; border: 1px solid #BFDBFE;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.4rem;
+  }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--dark); margin-bottom: 2px; }
+  .edu-school { font-size: 0.9rem; color: var(--blue); font-weight: 500; margin-bottom: 4px; }
+  .edu-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+  .edu-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .edu-tag {
+    background: white; border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+  .skill-group-title {
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue);
+    margin-bottom: 1rem;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    background: white; border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 7px;
+    font-size: 0.8rem; font-weight: 500; color: var(--dark);
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.75rem; transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card:hover { border-color: var(--blue-light); transform: translateY(-3px); }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-sky));
+  }
+  .project-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .project-features { list-style: none; margin-bottom: 1.25rem; }
+  .project-features li { font-size: 0.8rem; color: var(--muted); padding: 2px 0; }
+  .project-features li::before { content: '→ '; color: var(--blue); }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1.25rem; }
+  .stack-tag {
+    background: #EFF6FF; color: var(--blue); border: 1px solid #BFDBFE;
+    padding: 3px 8px; border-radius: 5px; font-size: 0.72rem; font-weight: 500;
+  }
+  .project-links { display: flex; gap: 10px; }
+  .project-link {
+    font-size: 0.8rem; font-weight: 500; color: var(--blue);
+    text-decoration: none; display: flex; align-items: center; gap: 4px;
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ACTIVITIES */
+  .activities-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+  .act-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;
+  }
+  .act-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .act-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: 4px; }
+  .act-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .interests-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+  .interest-pill {
+    background: white; border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--dark); font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact-card {
+    background: var(--dark); border-radius: 20px; padding: 3rem;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    margin-top: 2.5rem;
+  }
+  .contact-card h3 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: white; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+  .contact-card p { font-size: 0.95rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 480px; margin-bottom: 2rem; }
+  .contact-email {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    color: white; padding: 12px 24px; border-radius: 8px;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; margin-bottom: 1.5rem; display: inline-block;
+    transition: background 0.2s;
+  }
+  .contact-email:hover { background: rgba(255,255,255,0.14); }
+  .github-link {
+    display: flex; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.55); font-size: 0.85rem;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .github-link:hover { color: white; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 0.05; transform: scale(1); } 50% { opacity: 0.09; transform: scale(1.05); } }
+  .hero-badge { animation: fadeUp 0.5s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-title { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-tags { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.4s ease both; }
+  .c1, .c2 { animation: pulse 6s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Shivam<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero-bg">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+</div>
+
+<div id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for internships</div>
+    <h1 class="hero-name">Shivam<br><span>Sah</span></h1>
+    <p class="hero-title">Student & Aspiring Researcher · B.Tech CSE · ITM Skills University</p>
+    <div class="hero-tags">
+      <span class="hero-tag">React.js Developer</span>
+      <span class="hero-tag">AI Enthusiast</span>
+      <span class="hero-tag">Problem Solver</span>
+      <span class="hero-tag">2025 Batch</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">Building things that matter</div>
+  <div class="section-divider"></div>
+  <div class="about-grid">
+    <div>
+      <div class="about-avatar">SS</div>
+      <p class="about-text">Hi, I'm Shivam Sah, a B.Tech Computer Science student with a strong interest in Artificial Intelligence, React.js, and software development.</p>
+      <p class="about-text">I enjoy transforming ideas into practical solutions through coding and continuous learning. My curiosity drives me to explore new technologies beyond the classroom while strengthening my problem-solving abilities through projects and self-study.</p>
+      <p class="about-text">My goal is to become an AI Engineer and contribute to innovative technology that creates meaningful real-world impact.</p>
+      <div class="about-motto">Build<span>.</span> Learn<span>.</span> Improve<span>.</span></div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">2025</div>
+        <div class="stat-label">Batch Year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">AI</div>
+        <div class="stat-label">Future Focus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="padding-top: 0;">
+  <div class="section-label">Education</div>
+  <div class="section-title">Academic Background</div>
+  <div class="section-divider"></div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">B.Tech Computer Science Engineering</div>
+      <div class="edu-school">ITM Skills University</div>
+      <div class="edu-meta">First Year · Started 2025</div>
+      <div class="edu-tags">
+        <span class="edu-tag">Programming</span>
+        <span class="edu-tag">Data Structures</span>
+        <span class="edu-tag">Artificial Intelligence</span>
+        <span class="edu-tag">Mathematics</span>
+        <span class="edu-tag">Statistics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top: 0;">
+  <div class="section-label">Skills</div>
+  <div class="section-title">Tech Stack & Expertise</div>
+  <div class="section-divider"></div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Programming</div>
+      <div class="skill-pills">
+        <span class="skill-pill">C++</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Web Development</div>
+      <div class="skill-pills">
+        <span class="skill-pill">HTML</span>
+        <span class="skill-pill">CSS</span>
+        <span class="skill-pill">React.js</span>
+        <span class="skill-pill">Tailwind CSS</span>
+        <span class="skill-pill">Bootstrap</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Core CS</div>
+      <div class="skill-pills">
+        <span class="skill-pill">DSA</span>
+        <span class="skill-pill">Operating Systems</span>
+        <span class="skill-pill">Mathematics</span>
+        <span class="skill-pill">Statistics</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools</div>
+      <div class="skill-pills">
+        <span class="skill-pill">VS Code</span>
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">GitHub</span>
+        <span class="skill-pill">Vercel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top: 0;">
+  <div class="section-label">Projects</div>
+  <div class="section-title">What I've built</div>
+  <div class="section-divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-name">Color Palette Generator</div>
+      <div class="project-desc">A React.js application that generates aesthetic color palettes for developers and designers.</div>
+      <ul class="project-features">
+        <li>Dynamic palette generation</li>
+        <li>Modern UI design</li>
+        <li>Multiple color combinations</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-tag">React.js</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">CSS</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/shivamm301" class="project-link">↗ GitHub</a>
+        <a href="#" class="project-link">↗ Live Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activities" style="padding-top: 0;">
+  <div class="section-label">Activities</div>
+  <div class="section-title">Leadership & Interests</div>
+  <div class="section-divider"></div>
+  <div class="activities-row">
+    <div class="act-card">
+      <div class="act-icon">🎙️</div>
+      <div class="act-title">Student Representative</div>
+      <div class="act-desc">Contributed to student engagement and communication activities at ITM Skills University.</div>
+    </div>
+    <div class="act-card">
+      <div class="act-icon">🤝</div>
+      <div class="act-title">Club Member</div>
+      <div class="act-desc">Participated in collaborative learning and technical activities with fellow students.</div>
+    </div>
+  </div>
+  <div style="margin-top: 2rem;">
+    <div style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:1rem;">Interests</div>
+    <div class="interests-row">
+      <span class="interest-pill">📚 Reading</span>
+      <span class="interest-pill">🤖 Artificial Intelligence</span>
+      <span class="interest-pill">🔬 Research</span>
+      <span class="interest-pill">💻 Software Development</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top: 0; padding-bottom: 4rem;">
+  <div class="section-label">Contact</div>
+  <div class="section-title">Let's connect</div>
+  <div class="section-divider"></div>
+  <div class="contact-card">
+    <h3>Open to Opportunities</h3>
+    <p>Interested in collaborating, discussing technology, or working on exciting projects? Feel free to reach out.</p>
+    <a href="mailto:2025.shivams@isu.ac.in" class="contact-email">2025.shivams@isu.ac.in</a>
+    <a href="https://github.com/shivamm301" class="github-link" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      github.com/shivamm301
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Shivam Sah</span>
+  <span>B.Tech CSE · ITM Skills University</span>
+</footer>
+
+</body>
+</html>
